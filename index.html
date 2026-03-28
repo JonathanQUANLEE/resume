@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JonathanLee - 个人简历</title>
+    <style>
+        /* 全局样式与粉色基底极客主题 */
+        :root {
+            /* 新的粉色极客主题色彩变量 */
+            --bg-dark: #121014; /* 极深紫色，作为网页背景，带粉色基调 */
+            --bg-card: #1d1822; /* 稍亮的深紫色，用于卡片和侧边栏背景 */
+            --text-main: #ffdef2; /* 极浅的粉色/白粉，用于主文本 */
+            --text-muted: #af9ba1; /* 灰粉色，用于辅助文本 */
+            --accent: #ff6ec7; /* 鲜艳的霓虹粉色，作为强调色和“光”的核心 */
+            --accent-glow: #ff6ec780; /* 半透明霓虹粉，用于光晕效果 */
+            --border-color: #4a3c50; /* 深紫色，用于默认边框 */
+            --hover-bg: #2a202d; /* 稍亮的深紫色，用于悬停 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            /* 更换为 Monospace（等宽）编码字体 */
+            font-family: Monaco, Menlo, "Ubuntu Mono", Consolas, source-code-pro, monospace;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            line-height: 1.6;
+            
+            /* 加入微妙的网格纹路 */
+            background-image: 
+                linear-gradient(var(--border-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-attachment: fixed;
+        }
+
+        /* 左侧固定导航栏 */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background-color: var(--bg-card); /* 使用卡片背景色作为侧边栏基底 */
+            border-right: 2px solid var(--accent); /* 加入霓虹粉主边框 */
+            box-shadow: 2px 0 15px var(--accent-glow); /* 侧边栏整体光晕 */
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 照片占位框 */
+        .photo-box {
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+            border: 2px solid var(--accent); /* 照片框也是粉色霓虹边 */
+            box-shadow: 0 0 10px var(--accent-glow); /* 照片框光晕 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-size: 14px;
+            background-color: #1a101a;
+            overflow: hidden;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* display: none; */ /* 默认显示图片，如果你有图片文件 */
+        }
+
+        .sidebar h1 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            color: var(--accent); /* 名字使用强调粉色 */
+            text-shadow: 0 0 10px var(--accent-glow); /* 名字霓虹粉光晕 */
+        }
+
+        .sidebar p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .nav-menu {
+            list-style: none;
+            width: 100%;
+        }
+
+        .nav-menu li {
+            margin-bottom: 10px;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 10px 15px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+
+        .nav-menu a:hover {
+            background-color: var(--hover-bg);
+            color: var(--accent);
+            text-shadow: 0 0 5px var(--accent-glow); /* 导航悬停霓虹粉光晕 */
+        }
+
+        /* 右侧主体内容 */
+        .main-content {
+            margin-left: 260px;
+            padding: 60px 80px;
+            width: calc(100% - 260px);
+            max-width: 1000px;
+        }
+
+        section {
+            margin-bottom: 60px;
+            padding-top: 20px; /* 缓冲锚点跳转的位置 */
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--accent); /* 虚线粉色霓虹底边 */
+            color: var(--accent);
+            text-shadow: 0 0 8px var(--accent-glow); /* 标题霓虹粉光晕 */
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color); /* 默认使用较深紫色边框 */
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent); /* 卡片悬停霓虹粉边框 */
+            box-shadow: 0 0 15px var(--accent-glow); /* 卡片悬停霓虹粉光晕 */
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .card-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .card-date {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .tech-stack {
+            font-size: 13px;
+            color: var(--accent); /* 技术栈使用霓虹粉色文字 */
+            margin-bottom: 15px;
+            font-family: monospace;
+            background: #1a101a; /* 极深粉色基底的技术栈背景 */
+            padding: 6px 10px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color); /* 加一个小边框 */
+            display: inline-block;
+        }
+
+        ul.bullet-list {
+            list-style-type: disc;
+            padding-left: 20px;
+            color: var(--text-main);
+        }
+
+        ul.bullet-list li {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        a.link {
+            color: var(--accent); /* 链接使用强调粉色 */
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        a.link:hover {
+            text-decoration: underline;
+            text-shadow: 0 0 5px var(--accent-glow); /* 链接悬停霓虹粉光晕 */
+        }
+
+        /* 底部操作区 */
+        .action-section {
+            background-color: #201a24; /* 深粉色基底的 action box */
+            border: 1px dashed var(--accent); /* 虚线粉色霓虹边 */
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .email-btn {
+            display: inline-block;
+            background-color: var(--accent); /* 按钮使用强调粉色背景 */
+            color: #fff; /* 文字使用纯白，保持可读性 */
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            margin-top: 15px;
+            box-shadow: 0 0 10px var(--accent-glow); /* 按钮默认霓虹粉光晕 */
+        }
+
+        .email-btn:hover {
+            transform: scale(1.02);
+            background-color: #ff8cd4; /* 按钮悬停稍亮的粉色 */
+            box-shadow: 0 0 15px var(--accent-glow); /* 按钮悬停更强的光晕 */
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="photo-box">
+            <img src="Jonathan.png" alt="Jonathan 照片">
+            </div>
+        
+        <h1>Jonathan Lee</h1>
+        <p>Web3 / Python / 前端开发</p>
+
+        <ul class="nav-menu">
+            <li><a href="#summary">自我评价</a></li>
+            <li><a href="#education">教育背景</a></li>
+            <li><a href="#experience">实习经历</a></li>
+            <li><a href="#web3">Web3 经历</a></li>
+            <li><a href="#projects">项目经历</a></li>
+            <li><a href="#contact">联系我 / HR反馈</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+
+        <section id="summary">
+            <h2>自我评价</h2>
+            <div class="card">
+                <ul class="bullet-list">
+                    <li><strong>个人背景:</strong> 计算机类专业背景，拥有约两年 Web2 领域开发经验，主要从事 Python 后端开发工作。熟悉常见 Web 技术架构，具备前后端协作开发能力，能够进行 API 设计、数据处理及基础前端开发。尤其关注 Crypto Currency 在去中心化应用（DApp）中的实际应用场景。持续学习并参与 Crypto 相关领域，对主流公链生态、交易机制以及行业运作模式有较深入理解。熟悉主流加密货币交易平台及相关工具的使用，长期关注 Web3 社交媒体生态与社区动态，对行业趋势、项目发展及市场情绪具有一定敏感度，同时在两段全球Hackathon（黑客松）比赛担任技术队长和产品经理。</li>
+                    <li style="margin-top: 15px;"><strong>工作能力:</strong> 熟悉前端 React，Next.js，后端 Python，以及 Solidity 链上工程。对于 AI Agent，vibecoding，openclaw，claudecode，codex，antigravity 均熟练使用。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>教育背景</h2>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">郑州大学</div>
+                        <div class="card-subtitle">人工智能 | 本科</div>
+                    </div>
+                    <div class="card-date">2023.09 - 2027.06</div>
+                </div>
+                <ul class="bullet-list">
+                    <li><strong>个人荣誉：</strong>一篇软件著作，CET-4，CET-6</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>实习经历</h2>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">前端开发实习生 | 深圳增量科技</div>
+                        <div class="card-subtitle">跨境电商运营管理平台</div>
+                    </div>
+                    <div class="card-date">2024.06 - 2024.09</div>
+                </div>
+                <div class="tech-stack">React + TypeScript + Vite + Ant Design + Axios + ECharts</div>
+                <ul class="bullet-list">
+                    <li>使用 React Hooks 实现商品列表展示、关键词搜索及分页加载等核心功能</li>
+                    <li>封装通用表格与搜索组件，减少重复代码并提升开发效率</li>
+                    <li>封装 Axios 请求模块，实现统一 API 调用与错误处理</li>
+                    <li>使用 ECharts 实现销售趋势与订单统计数据可视化</li>
+                    <li>优化组件状态更新逻辑，减少不必要渲染，提升页面性能</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="web3">
+            <h2>Web3 经历</h2>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">行业生态研究与实践</div>
+                    <div class="card-date">2022 - 2026</div>
+                </div>
+                <ul class="bullet-list">
+                    <li>熟悉 Web3 行业生态，了解 DeFi、RWA、AI+Crypto、SocialFi、Meme 等赛道发展趋势</li>
+                    <li>长期关注加密市场与行业动态，对宏观经济与加密资产市场变化具有一定敏感度</li>
+                    <li>熟悉 X（Twitter）、Telegram、Discord 等 Web3 社区平台的运营与信息传播方式</li>
+                    <li>对区块链技术与加密货币生态具有持续研究与实践兴趣，具备良好的行业信息整理与表达能力</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>项目经历</h2>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">FastKOL (AI Agent + Web3 KOL分析平台)</div>
+                        <div class="card-subtitle">Hackathon Experience 黑客松项目</div>
+                    </div>
+                </div>
+                <div class="tech-stack">前端: React/Next.js | 后端: Node.js/Python | 数据库: PostgreSQL</div>
+                <div style="margin-bottom: 15px; font-size: 14px;">
+                    🔗 GitHub: <a href="https://github.com/easyshellworld/fastkol" target="_blank" class="link">easyshellworld/fastkol</a>
+                </div>
+                <ul class="bullet-list">
+                    <li>使用 React / Next.js 开发加密KOL分析平台，实现排行榜、趋势分析、KOL详情等数据可视化模块</li>
+                    <li>设计和实现数据抓取与处理模块，自动从 Twitter / Telegram / Discord 等社交平台获取 KOL 数据</li>
+                    <li>构建 KOL影响力评分系统，结合社交互动数据与市场热度进行综合评分</li>
+                    <li>接入 AI Agent / LLM 自动总结KOL观点并进行情绪分析，识别市场热点</li>
+                    <li>在黑客松期间完成 MVP产品开发与 Demo 展示</li>
+                    <li><strong>项目成果：</strong>获得黑客松三等奖（Top 3），项目获得投资人孵化关注，并进入早期项目孵化交流阶段</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">预测市场信息分析与交易辅助系统</div>
+                </div>
+                <div class="tech-stack">React/Next.js | Node.js/Python | PostgreSQL/LLM/NLP | 数据抓取</div>
+                <ul class="bullet-list">
+                    <li>构建预测市场与新闻信息结合的分析系统</li>
+                    <li>实现市场波动监控、新闻事件识别及自动化分析流程</li>
+                    <li>支持实时展示市场变化和相关新闻信息</li>
+                    <li>提供基于数据分析的预测交易辅助信号</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">LXDAO — Web3 开源项目贡献者 / 社区开发成员</div>
+                    </div>
+                    <div class="card-date">2025 - 2026</div>
+                </div>
+                <ul class="bullet-list">
+                    <li>参与 DAO 内部 Web3 项目开发与技术实现，包括智能合约审查、后端数据处理与前端交互优化</li>
+                    <li>协助社区项目的提案与实现，推动项目从概念到 MVP 原型</li>
+                    <li>使用 React / Next.js / Node.js / Solidity 开发和测试功能模块</li>
+                    <li>参与 DAO 内部文档、教程和技术分享，提升社区技术落地能力</li>
+                    <li>协作处理社区任务，包括 GitHub issues、PR 审核和跨项目协调</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="action-section">
+                <h2>HR 专属回复通道</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">感谢您阅读我的简历。如果您对我感兴趣，可以点击下方按钮直接调起邮箱与我联系。</p>
+                <a href="mailto:L2256438122@gmail.com?subject=面试结果与录用反馈 - Jonathan&body=Jonathan你好，%0D%0A%0D%0A我们已经仔细阅读了你的简历并进行了评估。%0D%0A%0D%0A关于是否录用，我们的决定是：[请在此处填写]%0D%0A%0D%0A期待后续的沟通！" class="email-btn">
+                    ✉️ 点击这里直接发送反馈邮件
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
